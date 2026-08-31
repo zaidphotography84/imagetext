@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import Button from "../../../components/Button";
+import Input from "../../../components/Input";
 
 export default function SignUp() {
   const [fullName, setFullName] = useState("");
@@ -33,27 +35,25 @@ export default function SignUp() {
       return;
     }
 
-    // Email confirmation is enabled, so we'll show the "check your email" state.
     setCheckEmail(true);
   };
 
   if (checkEmail) {
     return (
-      <div className="min-h-screen bg-transparent flex items-center justify-center px-4">
+      <div className="min-h-screen bg-white flex items-center justify-center px-4">
         <div className="w-full max-w-md">
-          <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-violet-500/20 p-8 text-center space-y-4">
+          <div className="rounded-[4px] bg-white border border-pale-silver p-8 text-center space-y-6">
             <div className="text-4xl">📬</div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">Check your email</h1>
-            <p className="text-slate-400">
+            <h1 className="text-2xl font-medium tracking-tight text-carbon-dark">Check your email</h1>
+            <p className="text-graphite">
               We&apos;ve sent a confirmation link to{" "}
-              <span className="text-violet-300 font-medium">{email}</span>. Click it to
+              <span className="text-electric-blue font-medium">{email}</span>. Click it to
               activate your account, then sign in.
             </p>
-            <Link
-              href="/signin"
-              className="block w-full py-3 rounded-lg btn-glow bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white font-semibold hover:from-violet-500 hover:to-fuchsia-400 transition"
-            >
-              Go to Sign In
+            <Link href="/signin" className="block">
+              <Button variant="primary" className="w-full justify-center">
+                Go to Sign In
+              </Button>
             </Link>
           </div>
         </div>
@@ -62,52 +62,53 @@ export default function SignUp() {
   }
 
   return (
-    <div className="min-h-screen bg-transparent flex items-center justify-center px-4">
+    <div className="min-h-screen bg-white flex items-center justify-center px-4">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold tracking-tight text-white mb-2">Get started</h1>
-          <p className="text-slate-400">Create your IMAGETEXT account</p>
+        <div className="text-center mb-12">
+          <h1 className="text-3xl font-medium tracking-tight text-carbon-dark mb-2">Get started</h1>
+          <p className="text-graphite">Create your IMAGETEXT account</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-violet-500/20 p-8 space-y-4">
-          <input
+        <form onSubmit={handleSubmit} className="rounded-[4px] bg-white border border-pale-silver p-8 space-y-6">
+          <Input
+            label="Full Name"
             type="text"
             placeholder="Full name"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="w-full rounded-lg border border-violet-500/30 bg-black/50 px-4 py-3 text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
             required
           />
-          <input
+          <Input
+            label="Email"
             type="email"
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-lg border border-violet-500/30 bg-black/50 px-4 py-3 text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
             required
           />
-          <input
+          <Input
+            label="Password"
             type="password"
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="new-password"
-            className="w-full rounded-lg border border-violet-500/30 bg-black/50 px-4 py-3 text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
             required
           />
-          <button
+          <Button
             type="submit"
+            variant="primary"
+            className="w-full justify-center"
             disabled={loading}
-            className="w-full py-3 rounded-lg btn-glow bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white font-semibold hover:from-violet-500 hover:to-fuchsia-400 transition disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {loading ? "Creating account…" : "Create Account"}
-          </button>
-          {error && <p className="text-center text-red-400 text-sm">{error}</p>}
+          </Button>
+          {error && <p className="text-center text-red-600 text-sm font-medium">{error}</p>}
         </form>
 
-        <p className="text-center text-slate-400 mt-6">
+        <p className="text-center text-pewter mt-8">
           Already have an account?{" "}
-          <Link href="/signin" className="text-violet-400 hover:text-violet-300 font-medium">
+          <Link href="/signin" className="text-electric-blue hover:underline font-medium">
             Sign in
           </Link>
         </p>

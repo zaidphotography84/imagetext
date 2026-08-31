@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -35,15 +36,18 @@ function toAppUser(session: Session | null): AppUser | null {
 export function AuthProvider({ children }: { children: ReactNode }) {
   // The browser client is created lazily inside useEffect (never during SSR
   // / static prerendering), so the root layout can be statically generated
-  // even before Supabase credentials are configured.
-  const [supabase, setSupabase] = useState<SupabaseClient | null>(null);
+  // even before Supabase credentials are configured. It lives in a ref (not
+  // state) because only the effect callbacks and signOut consume it, and a
+  // synchronous setState in the effect body would violate
+  // react-hooks/set-state-in-effect.
+  const clientRef = useRef<SupabaseClient | null>(null);
   const [user, setUser] = useState<AppUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
     const client = createClient();
-    setSupabase(client);
+    clientRef.current = client;
 
     // Read the initial session (may be null if the proxy already routed away).
     client.auth.getSession().then(({ data: { session } }) => {
@@ -68,9 +72,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
-    if (supabase) await supabase.auth.signOut();
+    if (clientRef.current) await clientRef.current.auth.signOut();
     setUser(null);
-  }, [supabase]);
+  }, []);
 
   const value = useMemo<AuthContextValue>(
     () => ({ user, isLoading, signOut }),

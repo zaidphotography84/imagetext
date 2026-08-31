@@ -34,12 +34,12 @@ export default function Sidebar() {
         key={item.href}
         href={item.href}
         onClick={close}
-        className="group flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-400 transition hover:bg-violet-500/10 hover:text-white"
+        className="group flex items-center gap-3 rounded-[4px] px-4 py-3 text-sm font-medium text-graphite transition-all duration-300 hover:bg-light-ash hover:text-carbon-dark"
       >
-        <span className="text-xl transition group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.8)]">
+        <span className="text-xl transition-all duration-300">
           {item.icon}
         </span>
-        <span>{item.label}</span>
+        <span className="text-[14px]">{item.label}</span>
       </Link>
     ));
 
@@ -57,30 +57,30 @@ export default function Sidebar() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Open navigation"
-        className="btn-glow fixed left-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-violet-500/30 bg-black/70 text-xl text-violet-300 backdrop-blur-xl lg:hidden"
+        className="fixed left-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-[4px] border border-pale-silver bg-white text-carbon-dark text-xl transition-all duration-300 hover:bg-light-ash lg:hidden"
       >
         ☰
       </button>
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex h-screen w-72 flex-col border-r border-violet-500/20 bg-black/80 backdrop-blur-xl transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex h-screen w-72 flex-col border-r border-pale-silver bg-white transition-transform duration-300 lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Brand */}
-        <div className="flex h-20 items-center justify-between border-b border-violet-500/20 px-6">
+        <div className="flex h-20 items-center justify-between border-b border-cloud-gray px-6">
           <Link href="/" onClick={close} className="flex items-center gap-3">
-            <div className="btn-glow flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-500">
+            <div className="flex h-10 w-10 items-center justify-center rounded-[4px] bg-electric-blue">
               <span className="text-sm font-bold text-white">IT</span>
             </div>
-            <span className="text-lg font-bold tracking-tight text-white">
-              IMAGE<span className="text-gradient">TEXT</span>
+            <span className="text-lg font-medium tracking-widest text-carbon-dark uppercase">
+              IMAGETEXT
             </span>
           </Link>
           <button
             onClick={close}
             aria-label="Close navigation"
-            className="text-slate-400 transition hover:text-white lg:hidden"
+            className="text-pewter transition-all duration-300 hover:text-carbon-dark lg:hidden"
           >
             ✕
           </button>
@@ -88,11 +88,11 @@ export default function Sidebar() {
 
         {/* Navigation */}
         <nav className="flex-1 space-y-1 overflow-y-auto p-4">
-          <p className="px-4 pb-2 pt-2 text-xs font-semibold uppercase tracking-widest text-slate-500">
+          <p className="px-4 pb-2 pt-2 text-xs font-medium uppercase tracking-widest text-pewter">
             Menu
           </p>
           {renderNav(mainNav)}
-          <p className="px-4 pb-2 pt-6 text-xs font-semibold uppercase tracking-widest text-slate-500">
+          <p className="px-4 pb-2 pt-6 text-xs font-medium uppercase tracking-widest text-pewter">
             Discover
           </p>
           {renderNav(browseNav)}

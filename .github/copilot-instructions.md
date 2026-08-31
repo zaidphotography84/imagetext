@@ -56,4 +56,4 @@ These are the repo's existing validation checks and match its current tooling se
 
 ## Related instructions
 
-This file complements the root `CLAUDE.md` guidance. The Claude file focuses on what a fresh session can't derive from the file tree (stubs, conventions, remotes); this file adds the architecture tour and practical execution notes.
+The canonical instructions live at `AGENTS.md`. This file complements it with a detailed architecture tour and practical execution notes; the root `CLAUDE.md` focuses on what a fresh session can't derive from the file tree (stubs, conventions, remotes).

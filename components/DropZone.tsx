@@ -132,10 +132,10 @@ export default function DropZone({
         onDragLeave={onDragLeave}
         onDrop={onDrop}
         aria-label="Drop your art image here or click to upload"
-        className={`w-full max-w-lg mx-auto p-4 rounded-lg border-2 border-dashed transition-colors flex flex-col items-center justify-center cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-violet-500 ${
+        className={`w-full max-w-lg mx-auto p-4 rounded-[4px] border-2 border-dashed transition-all duration-300 flex flex-col items-center justify-center cursor-pointer select-none focus:outline-none ${
           isDragActive
-            ? "bg-violet-500/10 border-violet-400 ring-2 ring-violet-500/30"
-            : "bg-black/40 border-violet-500/30 hover:border-violet-500/50"
+            ? "bg-light-ash border-graphite"
+            : "bg-white border-pale-silver hover:border-graphite"
         }`}
       >
         {previews.length === 0 ? (
@@ -143,7 +143,7 @@ export default function DropZone({
             {/* Simple image / upload icon */}
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="h-14 w-14 text-slate-200"
+              className="h-14 w-14 text-pewter"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -157,10 +157,10 @@ export default function DropZone({
               />
             </svg>
 
-            <p className="mt-4 text-center text-sm text-slate-200">
+            <p className="mt-4 text-center text-sm text-graphite font-medium">
               Drop your art image here or click to upload
             </p>
-            <p className="mt-2 text-xs text-slate-400">
+            <p className="mt-2 text-xs text-silver-fog">
               Accepted: {acceptedTypes.join(", ")} • Max {Math.round(maxSize / 1024 / 1024)}MB • Limit {multiple ? `${maxFiles} file(s)` : "1 file"}
             </p>
           </div>
@@ -168,10 +168,10 @@ export default function DropZone({
           <div className="w-full">
             <div className={`grid gap-2 ${multiple ? "grid-cols-3" : "grid-cols-1"}`}>
               {previews.map((p) => (
-                <div key={p.url} className="relative rounded overflow-hidden border border-violet-500/20 bg-black/60">
+                <div key={p.url} className="relative rounded-[4px] overflow-hidden border border-pale-silver bg-white">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.url} alt={p.file.name} className="object-cover w-full h-32" />
-                  <div className="p-2 bg-gradient-to-t from-black/60 to-transparent text-xs text-slate-200">
+                  <div className="p-2 bg-white text-xs text-graphite truncate">
                     {p.file.name}
                   </div>
                 </div>

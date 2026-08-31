@@ -1,113 +1,106 @@
 "use client";
 
+import Button from "../../components/Button";
+import Link from "next/link";
+
 export default function Home() {
   return (
-    <div className="min-h-screen bg-transparent">
-      {/* Hero Section */}
-      <section className="relative min-h-[calc(100vh-80px)] flex items-center justify-center px-4 py-20 overflow-hidden">
-        {/* Animated Background */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-violet-600/30 to-fuchsia-600/25 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-br from-fuchsia-600/25 to-violet-600/30 rounded-full blur-3xl animate-pulse" />
+    <div className="min-h-screen bg-white">
+      {/* Hero Section - Full Viewport */}
+      <section className="relative h-screen flex items-center justify-center px-4 overflow-hidden text-center">
+        {/*
+          Tesla design relies on cinematic photography.
+          Using a high-quality placeholder that fits the minimal aesthetic.
+        */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1617791160505-6f01f77775f7?auto=format&fit=crop&q=80&w=2000"
+            alt="Cinematic background"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/20" />
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <div className="mb-6 inline-block">
-            <span className="px-4 py-2 rounded-full bg-violet-600/20 border border-violet-500/40 text-violet-300 text-sm font-medium">
-              ✨ AI-Powered Image Analysis
-            </span>
-          </div>
-
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-6 leading-tight">
-            Transform Images into
-            <span className="text-gradient">
-              {" "}Creative Prompts
-            </span>
+        <div className="relative z-10 max-w-4xl mx-auto">
+          <h1 className="text-[40px] md:text-[40px] font-medium tracking-normal text-white mb-6 leading-tight">
+            IMAGETEXT
           </h1>
 
-          <p className="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl mx-auto">
-            Upload any image and get detailed, inspiring prompts perfect for creative workflows, AI models, and artistic projects.
+          <p className="text-[14px] md:text-[14px] text-white/90 mb-8 max-w-2xl mx-auto font-normal leading-relaxed">
+            Transform images into detailed, inspiring prompts perfect for creative workflows, AI models, and artistic projects.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/generator"
-              className="px-8 py-4 rounded-lg btn-glow bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white font-semibold hover:from-violet-500 hover:to-fuchsia-400 transition"
-            >
-              Get Started Free
-            </a>
-            <a
-              href="/how-it-works"
-              className="px-8 py-4 rounded-lg border border-violet-500/40 text-violet-300 font-semibold hover:bg-violet-600/10 transition"
-            >
-              Learn More
-            </a>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Link href="/generator">
+              <Button variant="primary" className="w-[200px]">
+                Get Started Free
+              </Button>
+            </Link>
+            <Link href="/how-it-works">
+              <Button variant="secondary" className="w-[200px] !bg-white/20 !text-white border-none hover:bg-white/30">
+                Learn More
+              </Button>
+            </Link>
           </div>
+        </div>
 
-          {/* Trust Badges */}
-          <div className="mt-12 flex flex-wrap justify-center gap-4 text-sm text-slate-400">
-            <span>✅ No signup required</span>
-            <span>✅ Privacy-first</span>
-            <span>✅ Fast processing</span>
-          </div>
+        {/* Carousel-style indicators (Tesla signature) */}
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3">
+          <div className="h-2 w-2 rounded-full bg-white" />
+          <div className="h-2 w-2 rounded-full bg-white/50" />
+          <div className="h-2 w-2 rounded-full bg-white/50" />
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20 px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white text-center mb-12">
-            Powerful Features
+      {/* Features Section - White Space Luxury */}
+      <section className="py-32 px-4 bg-white">
+        <div className="max-w-6xl mx-auto text-center">
+          <h2 className="text-3xl font-medium tracking-tight text-carbon-dark mb-20">
+            Engineered for Creativity
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
             {[
               {
-                icon: "⚡",
                 title: "Instant Analysis",
-                desc: "Get AI-generated prompts in seconds",
+                desc: "Get AI-generated prompts in seconds with precision.",
               },
               {
-                icon: "🎨",
                 title: "Style Control",
-                desc: "Guide the tone with custom style hints",
+                desc: "Guide the tone with custom style hints for tailored results.",
               },
               {
-                icon: "💾",
                 title: "Save & Share",
-                desc: "Store favorites and share with others",
+                desc: "Maintain a library of your best prompts for future use.",
               },
             ].map((feature, i) => (
-              <div
-                key={i}
-                className="p-6 rounded-xl bg-gradient-to-br from-violet-900/30 to-fuchsia-900/20 border border-violet-500/20 hover:border-violet-500/40 transition"
-              >
-                <span className="text-4xl mb-3 block">{feature.icon}</span>
-                <h3 className="text-xl font-bold text-white mb-2">
+              <div key={i} className="flex flex-col items-center text-center group">
+                <h3 className="text-lg font-medium text-carbon-dark mb-4">
                   {feature.title}
                 </h3>
-                <p className="text-slate-400">{feature.desc}</p>
+                <p className="text-[14px] text-graphite leading-relaxed max-w-xs">
+                  {feature.desc}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 px-4">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-6">
+      {/* CTA Section - Full Viewport Light Ash */}
+      <section className="h-screen flex items-center justify-center px-4 bg-light-ash text-center">
+        <div className="max-w-2xl mx-auto">
+          <h2 className="text-4xl font-medium tracking-tight text-carbon-dark mb-6">
             Ready to create?
           </h2>
-          <p className="text-slate-400 mb-8">
+          <p className="text-[14px] text-graphite mb-12 max-w-md mx-auto">
             Start generating prompts for free today. No credit card required.
           </p>
-          <a
-            href="/generator"
-            className="inline-block px-8 py-4 rounded-lg btn-glow bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white font-semibold hover:from-violet-500 hover:to-fuchsia-400 transition"
-          >
-            Launch Generator
-          </a>
+          <Link href="/generator">
+            <Button variant="primary" className="w-[200px]">
+              Launch Generator
+            </Button>
+          </Link>
         </div>
       </section>
     </div>

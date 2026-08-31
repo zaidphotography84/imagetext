@@ -7,10 +7,10 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 export default function Button({ variant = "primary", className = "", children, ...rest }: Props) {
-  const base = "inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium transition";
+  const base = "inline-flex items-center justify-center rounded-[4px] px-4 h-10 text-sm font-medium transition-all duration-300";
   const variants: Record<string, string> = {
-    primary: "btn-glow bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white hover:from-violet-500 hover:to-fuchsia-400",
-    secondary: "border border-violet-500/30 bg-white/5 text-slate-200 hover:bg-violet-500/10",
+    primary: "bg-electric-blue text-white hover:bg-opacity-90",
+    secondary: "bg-white text-graphite border border-pale-silver hover:bg-light-ash",
   };
 
   return (

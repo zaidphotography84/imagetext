@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import DropZone from "../../../components/DropZone";
+import Button from "../../../components/Button";
 
 export default function Generator() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -54,20 +55,20 @@ export default function Generator() {
   };
 
   return (
-    <div className="min-h-screen bg-transparent px-4 py-12">
+    <div className="min-h-screen bg-white px-4 py-12">
       <div className="mx-auto max-w-4xl">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold tracking-tight text-white mb-2">Image to Prompt</h1>
-          <p className="text-slate-400">Upload an image and generate a creative prompt instantly</p>
+        <div className="mb-12 text-left">
+          <h1 className="text-3xl font-medium tracking-tight text-carbon-dark mb-2">Image to Prompt</h1>
+          <p className="text-graphite">Upload an image and generate a creative prompt instantly</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Form Section */}
           <div className="lg:col-span-2">
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-8">
               {/* Upload Area */}
-              <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-violet-500/20 p-6">
-                <label className="block mb-4 text-sm font-semibold text-white">
+              <div className="rounded-[4px] bg-white border border-pale-silver p-6">
+                <label className="block mb-4 text-sm font-medium text-carbon-dark">
                   Upload Image
                 </label>
                 <DropZone
@@ -83,8 +84,8 @@ export default function Generator() {
               </div>
 
               {/* Style Hint */}
-              <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-violet-500/20 p-6">
-                <label htmlFor="style" className="block mb-3 text-sm font-semibold text-white">
+              <div className="rounded-[4px] bg-white border border-pale-silver p-6">
+                <label htmlFor="style" className="block mb-3 text-sm font-medium text-carbon-dark">
                   Style Hint (Optional)
                 </label>
                 <textarea
@@ -93,40 +94,41 @@ export default function Generator() {
                   onChange={(event) => setStyle(event.target.value)}
                   placeholder="e.g. cinematic portrait, watercolor, neon cyberpunk"
                   rows={4}
-                  className="w-full rounded-lg border border-violet-500/30 bg-black/50 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-[4px] border border-pale-silver bg-transparent px-4 py-3 text-sm text-carbon-dark placeholder:text-silver-fog focus:border-graphite focus:outline-none transition-all duration-300"
                 />
               </div>
 
               {/* Submit Button */}
-              <button
+              <Button
                 type="submit"
+                variant="primary"
+                className="w-full h-10"
                 disabled={isLoading || !selectedFile}
-                className="w-full py-3 rounded-lg btn-glow bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white font-semibold hover:from-violet-500 hover:to-fuchsia-400 disabled:from-gray-600 disabled:to-gray-600 transition"
               >
                 {isLoading ? "Analyzing..." : "Generate Prompt"}
-              </button>
+              </Button>
             </form>
           </div>
 
           {/* Results Section */}
           <div className="lg:col-span-1">
-            <div className="rounded-xl bg-white/[0.03] backdrop-blur-sm border border-violet-500/20 p-6 sticky top-8">
-              <h3 className="text-sm font-semibold text-white mb-4">Generated Prompt</h3>
+            <div className="rounded-[4px] bg-white border border-pale-silver p-6 sticky top-8">
+              <h3 className="text-sm font-medium text-carbon-dark mb-4">Generated Prompt</h3>
 
               {error && (
-                <div className="rounded-lg bg-red-500/20 border border-red-500/30 p-4 text-sm text-red-300">
+                <div className="rounded-[4px] bg-red-50 border border-red-200 p-4 text-sm text-red-600">
                   {error}
                 </div>
               )}
 
               {prompt && (
-                <div className="rounded-lg bg-emerald-500/20 border border-emerald-500/30 p-4 text-sm text-emerald-300 whitespace-pre-wrap leading-relaxed">
+                <div className="rounded-[4px] bg-light-ash border border-pale-silver p-4 text-sm text-graphite whitespace-pre-wrap leading-relaxed">
                   {prompt}
                 </div>
               )}
 
               {!prompt && !error && (
-                <p className="text-sm text-slate-400">
+                <p className="text-sm text-silver-fog">
                   Upload an image and click &quot;Generate Prompt&quot; to get started.
                 </p>
               )}
@@ -135,11 +137,11 @@ export default function Generator() {
                 <div className="mt-4 flex gap-2">
                   <button
                     onClick={() => navigator.clipboard.writeText(prompt)}
-                    className="flex-1 py-2 rounded-lg bg-violet-600/30 text-violet-300 text-xs font-medium hover:bg-violet-600/50 transition"
+                    className="flex-1 py-2 rounded-[4px] bg-white border border-pale-silver text-graphite text-xs font-medium hover:bg-light-ash transition-all duration-300"
                   >
                     Copy
                   </button>
-                  <button className="flex-1 py-2 rounded-lg bg-violet-600/30 text-violet-300 text-xs font-medium hover:bg-violet-600/50 transition">
+                  <button className="flex-1 py-2 rounded-[4px] bg-white border border-pale-silver text-graphite text-xs font-medium hover:bg-light-ash transition-all duration-300">
                     Save
                   </button>
                 </div>

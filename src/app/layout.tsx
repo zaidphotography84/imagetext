@@ -26,17 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="relative min-h-full text-slate-200">
-        {/* Ambient glow backdrop */}
-        <div
-          aria-hidden
-          className="pointer-events-none fixed inset-0 overflow-hidden bg-black"
-        >
-          <div className="absolute -left-32 -top-32 h-[30rem] w-[30rem] rounded-full bg-violet-600/25 blur-3xl" />
-          <div className="absolute -right-32 top-1/3 h-[34rem] w-[34rem] rounded-full bg-fuchsia-600/20 blur-3xl" />
-          <div className="absolute -bottom-40 left-1/4 h-[28rem] w-[28rem] rounded-full bg-purple-600/15 blur-3xl" />
-        </div>
-
+      <body className="relative min-h-full text-carbon-dark bg-white">
         <AuthProvider>
           <Sidebar />
 
